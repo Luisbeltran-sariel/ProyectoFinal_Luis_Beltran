@@ -21,16 +21,18 @@ public class Main {
         // Validacion
         esVentaValida = cantidad > 0;
 
-        // Proceso de calculo
-        nombreMarca = obtenerNombreMarca(marca);
-        precio = obtenerPrecio(marca);
-        importeCompra = calcularImporteCompra(precio, cantidad);
-        importeDescuento = calcularImporteDescuento(cantidad, importeCompra);
-        importePagar = calcularImportePagar(importeCompra, importeDescuento);
-        lapicero = calcularLapiceros(cantidad);
+        if (esVentaValida) {
+            // Proceso de calculo
+            nombreMarca = obtenerNombreMarca(marca);
+            precio = obtenerPrecio(marca);
+            importeCompra = calcularImporteCompra(precio, cantidad);
+            importeDescuento = calcularImporteDescuento(cantidad, importeCompra);
+            importePagar = calcularImportePagar(importeCompra, importeDescuento);
+            lapicero = calcularLapiceros(cantidad);
 
-        // Salida de datos
-        imprimir(nombreMarca, importeCompra, importeDescuento, importePagar, lapicero);
+            // Salida de datos
+            imprimir(nombreMarca, importeCompra, importeDescuento, importePagar, lapicero);
+        }
     }
 
     public static String obtenerNombreMarca(int marca) {
@@ -38,8 +40,9 @@ public class Main {
             case 0: return "Palmolive";
             case 1: return "Nivea";
             case 2: return "Rexona";
-            default: return "Neko";
+            case 3: return "Neko";
         }
+        return "";
     }
 
     public static double obtenerPrecio(int marca) {
@@ -47,8 +50,9 @@ public class Main {
             case 0: return 5.2;
             case 1: return 8.2;
             case 2: return 6.5;
-            default: return 7.4;
+            case 3: return 7.4;
         }
+        return 0.0;
     }
 
     public static double calcularImporteCompra(double precio, int cantidad) {
@@ -74,10 +78,10 @@ public class Main {
     public static int calcularLapiceros(int cantidad) {
         if (cantidad < 12) {
             return 2;
-        } else if (cantidad >= 12 && cantidad < 24) {
+        } else if (cantidad < 24) {
             return 4;
-        } else if (cantidad >= 24 && cantidad < 36) {
-            return 1 * cantidad;
+        } else if (cantidad < 36) {
+            return cantidad;
         } else {
             return 2 * cantidad;
         }
