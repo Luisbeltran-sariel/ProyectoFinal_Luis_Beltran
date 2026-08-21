@@ -1,17 +1,98 @@
 package www.cibertec;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+    public static void main(String[] args) {
+        // Declaracion de variables
+        String nombreMarca;
+        int marca;
+        int cantidad;
+        double precio;
+        double importeCompra;
+        double importeDescuento;
+        double importePagar;
+        int lapicero;
+        boolean esVentaValida;
+
+        // Entrada de datos
+        marca = 1;
+        cantidad = 12;
+
+        // Validacion
+        esVentaValida = cantidad > 0;
+
+        // Proceso de calculo
+        nombreMarca = obtenerNombreMarca(marca);
+        precio = obtenerPrecio(marca);
+        importeCompra = calcularImporteCompra(precio, cantidad);
+        importeDescuento = calcularImporteDescuento(cantidad, importeCompra);
+        importePagar = calcularImportePagar(importeCompra, importeDescuento);
+        lapicero = calcularLapiceros(cantidad);
+
+        // Salida de datos
+        imprimir(nombreMarca, importeCompra, importeDescuento, importePagar, lapicero);
+    }
+
+    public static String obtenerNombreMarca(int marca) {
+        switch (marca) {
+            case 0: return "Palmolive";
+            case 1: return "Nivea";
+            case 2: return "Rexona";
+            default: return "Neko";
         }
+    }
+
+    public static double obtenerPrecio(int marca) {
+        switch (marca) {
+            case 0: return 5.2;
+            case 1: return 8.2;
+            case 2: return 6.5;
+            default: return 7.4;
+        }
+    }
+
+    public static double calcularImporteCompra(double precio, int cantidad) {
+        return precio * cantidad;
+    }
+
+    public static double calcularImporteDescuento(int cantidad, double importeCompra) {
+        if (cantidad >= 18) {
+            return importeCompra * 0.125;
+        } else if (cantidad >= 12) {
+            return importeCompra * 0.10;
+        } else if (cantidad >= 6) {
+            return importeCompra * 0.075;
+        } else {
+            return 0.0;
+        }
+    }
+
+    public static double calcularImportePagar(double importeCompra, double importeDescuento) {
+        return importeCompra - importeDescuento;
+    }
+
+    public static int calcularLapiceros(int cantidad) {
+        if (cantidad < 12) {
+            return 2;
+        } else if (cantidad >= 12 && cantidad < 24) {
+            return 4;
+        } else if (cantidad >= 24 && cantidad < 36) {
+            return 1 * cantidad;
+        } else {
+            return 2 * cantidad;
+        }
+    }
+
+    public static void imprimir(String marca, double compra, double descuento, double pagar, int lapicero) {
+        System.out.println("SALIDA DE RESULTADOS\n");
+
+        for (int i = 1; i <= 1; i++) {
+            System.out.println("Producto\t\t: " + marca);
+        }
+
+        System.out.println("Importe Compra\t: S/ " + compra);
+        System.out.println("Importe Descuento\t: S/ " + descuento);
+        System.out.println("Importe Pagar\t: S/ " + pagar);
+        System.out.println("Lapiceros\t\t: " + lapicero);
     }
 }
